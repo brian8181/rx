@@ -22,7 +22,7 @@ int stdin_ready (int filedes)
 #ifndef CYGWIN
 	// declare/initialize timespec
 	struct timespec timeout = { .tv_sec = 0 };
-	return pselect(filedes + 1, &set, 0, 0, &timeout, nullptr);
+	return pselect(filedes + 1, &set, 0, 0, &timeout, 0);
 #else
 	// declare/initialize timeout
 	struct timeval timeout = { .tv_sec = 0 };

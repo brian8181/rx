@@ -26,7 +26,7 @@ int stdin_ready (int filedes)
 #else
 	// declare/initialize timeout
 	struct timeval timeout = { .tv_sec = 0 };
-	return select(filedes + 1, &set, NULL, NULL, &timeout);
+	return select(filedes + 1, &set, nullptr, nullptr, &timeout);
 #endif
 }
 
